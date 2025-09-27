@@ -1,6 +1,18 @@
 services:
   - type: web
-    name: n8n-service
+    name: osama-n8n
     env: docker
     plan: free
     autoDeploy: true
+
+    envVars:
+      - key: N8N_BASIC_AUTH_ACTIVE
+        value: "true"
+      - key: N8N_BASIC_AUTH_USER
+        value: "osama"
+      - key: N8N_BASIC_AUTH_PASSWORD
+        value: "SuperSecret123"
+      - key: N8N_HOST
+        value: "osama-n8n.onrender.com"
+      - key: WEBHOOK_URL
+        value: "https://osama-n8n.onrender.com/"
